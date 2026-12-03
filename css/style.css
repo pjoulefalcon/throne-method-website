@@ -1,18 +1,22 @@
 /* ===== Throne Method Racing ===== */
 :root{
-  --teal:#008080;
-  --teal-bright:#0a9393;
-  --teal-soft:#a7d3d0;
-  --cream:#fafaf5;
-  --sand:#edece6;
-  --ink:#1a1a1a;
-  --muted:#5b5b57;
-  --line:#d8d7d0;
-  --display:"Archivo", "Arial Black", sans-serif;
-  --body:"Public Sans", system-ui, sans-serif;
-  --label:"Inter", system-ui, sans-serif;
-  --pad:clamp(20px,4vw,48px);
-  --max:1240px;
+  /* ===== EDIT HERE: colours, fonts and spacing for the whole site ===== */
+  /* Colours */
+  --teal:#008080;          /* main brand colour: buttons, links, accents */
+  --teal-bright:#0a9393;   /* Contact section and "Ride for us / Sponsor us" bands */
+  --teal-soft:#a7d3d0;     /* title-sponsor cards on the Partners page */
+  --cream:#fafaf5;         /* page background, and text on dark/teal areas */
+  --sand:#edece6;          /* light section backgrounds (Instagram, talent, events, rider cards) */
+  --ink:#1a1a1a;           /* main text colour */
+  --muted:#5b5b57;         /* secondary/grey text */
+  --line:#d8d7d0;          /* thin divider lines */
+  /* Fonts (if you change a font, also change the Google Fonts <link> at the top of each .html page) */
+  --display:"Archivo", "Arial Black", sans-serif;   /* big headings */
+  --body:"Public Sans", system-ui, sans-serif;      /* normal text */
+  --label:"Inter", system-ui, sans-serif;           /* small uppercase labels */
+  /* Spacing */
+  --pad:clamp(20px,4vw,48px);  /* space at the left/right edges of the page */
+  --max:1240px;                /* maximum width of the content */
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -66,6 +70,7 @@ a{color:inherit}
 .strip{padding:44px 0 36px;text-align:center;border-top:1px solid var(--ink)}
 .strip .eyebrow{color:var(--muted);margin-bottom:26px}
 .logos{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:24px 36px}
+.logos a{display:block}
 .logos img{height:58px;width:auto;max-width:140px;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(.15)}
 
 /* ---- follow ---- */
@@ -75,6 +80,7 @@ a{color:inherit}
 .follow p{margin:8px 0 0;color:var(--muted);max-width:44ch}
 .ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .ig-grid a{aspect-ratio:4/5;background:#ccc center/cover;position:relative;overflow:hidden;display:block}
+.ig-grid img{width:100%;height:100%;object-fit:cover}
 .ig-grid a::after{content:"";position:absolute;inset:0;background:rgba(0,128,128,0);transition:.25s}
 .ig-grid a:hover::after{background:rgba(0,128,128,.35)}
 @media (max-width:760px){.ig-grid{grid-template-columns:repeat(2,1fr)}}
@@ -148,6 +154,7 @@ form button:hover{background:#000}
 .title-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .title-card{background:var(--teal-soft);border:1px solid var(--teal);border-radius:20px;padding:36px}
 .title-card .logo{background:#fff;height:180px;display:flex;align-items:center;justify-content:center;margin-bottom:26px;border-radius:4px}
+.title-card .logo a{display:contents}
 .title-card .logo img{max-height:150px;max-width:70%;object-fit:contain}
 .title-card .eyebrow{color:var(--teal);font-size:12px;margin-bottom:6px}
 .title-card h3{font:700 24px var(--body);margin:0 0 14px}
@@ -159,7 +166,9 @@ form button:hover{background:#000}
 .support .head p{margin:0;color:var(--muted);font-size:14px}
 .support-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
 .support-grid div{aspect-ratio:1;border:1px solid var(--teal);border-radius:12px;overflow:hidden;background:#fff}
-.support-grid img{width:100%;height:100%;object-fit:cover}
+.support-grid a{display:block;width:100%;height:100%}
+.support-grid img{width:100%;height:100%;object-fit:contain}
+.support-tagline{margin:28px 0 0;text-align:center;color:var(--muted);font-size:16px}
 
 /* ---- event page ---- */
 .ev-hero{background:var(--sand);padding:64px 0 0}

@@ -1,4 +1,4 @@
-/* Shared header/footer + page rendering. Content lives in data.js */
+/* Shared header/footer + page rendering. Content lives in data.js (built from /content by build.js) */
 const $ = (s, el = document) => el.querySelector(s);
 const fmtDate = (d, opts = { weekday: "short", day: "numeric", month: "short", year: "numeric" }) => {
   const x = new Date(d + "T00:00:00");
@@ -7,6 +7,12 @@ const fmtDate = (d, opts = { weekday: "short", day: "numeric", month: "short", y
 const evTime = (e) => [e.start_time, e.end_time].filter(Boolean).join(" – ");
 const today = new Date().toISOString().slice(0, 10);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Sponsors come from content/sponsors.json. Wrap a logo in a link when the sponsor has a website.
+const fullUrl = (u) => (!u ? "" : /^(https?:|mailto:|tel:)/i.test(u) ? u : "https://" + u);
+const sponsorLink = (s, inner) => s.url ? `<a href="${esc(fullUrl(s.url))}" target="_blank" rel="noopener">${inner}</a>` : inner;
+const sponsorsBy = (tier) => SPONSORS.list.filter((s) => s.tier === tier);
+// Instagram grid photos: replace images/instagram/1.jpg … 4.jpg. A missing file just hides its tile.
+const IG_PHOTOS = ["images/instagram/1.jpg", "images/instagram/2.jpg", "images/instagram/3.jpg", "images/instagram/4.jpg"];
 
 const CROWN = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 24 L3 9 L10 15 L16 5 L22 15 L29 9 L28 24 Z"/></svg>`;
 const ICONS = {
@@ -60,9 +66,9 @@ function footer() {
 const PAGES = {
   home() {
     $(".hero").style.backgroundImage = `url('${SITE.hero_image}')`;
-    $("#logos").innerHTML = PARTNERS.home_strip.map((p) => `<img src="${p.logo}" alt="${esc(p.name)} logo" loading="lazy">`).join("");
-    const igImgs = [SITE.hero_image, SITE.talent_image, ...EVENTS.map((e) => e.image)].filter(Boolean).slice(0, 4);
-    $("#ig").innerHTML = igImgs.map((src) => `<a href="${SITE.instagram}" target="_blank" rel="noopener" style="background-image:url('${src}')" aria-label="View on Instagram"></a>`).join("");
+    $("#logos").innerHTML = SPONSORS.list.filter((s) => s.show_on_home)
+      .map((s) => sponsorLink(s, `<img src="${s.logo}" alt="${esc(s.name)} logo" loading="lazy">`)).join("");
+    $("#ig").innerHTML = IG_PHOTOS.map((src) => `<a href="${SITE.instagram}" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="${src}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join("");
     $("#ig-link").href = SITE.instagram;
     $("#talent-img").style.backgroundImage = `url('${SITE.talent_image}')`;
     const upcoming = EVENTS.filter((e) => !e.date || e.date >= today);
@@ -90,14 +96,16 @@ const PAGES = {
   },
 
   partners() {
-    $("#titles").innerHTML = PARTNERS.title_partners.map((p) => `
+    $("#titles").innerHTML = sponsorsBy("title").map((p) => `
       <article class="title-card">
-        <div class="logo"><img src="${p.logo}" alt="${esc(p.name)} logo"></div>
-        <p class="eyebrow">${esc(p.tier)}</p>
+        <div class="logo">${sponsorLink(p, `<img src="${p.logo}" alt="${esc(p.name)} logo">`)}</div>
+        ${p.label ? `<p class="eyebrow">${esc(p.label)}</p>` : ""}
         <h3>${esc(p.name)}</h3>
         ${[p.paragraph_1, p.paragraph_2].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("")}
       </article>`).join("");
-    $("#support").innerHTML = PARTNERS.supporting.map((p) => `<div><img src="${p.logo}" alt="${esc(p.name)} logo" loading="lazy"></div>`).join("");
+    $("#support").innerHTML = sponsorsBy("supporting").map((p) => `<div>${sponsorLink(p, `<img src="${p.logo}" alt="${esc(p.name)} logo" loading="lazy">`)}</div>`).join("");
+    const tagline = (SPONSORS.supporting_tagline || "").trim();
+    if (tagline) { const t = $("#support-tagline"); t.innerHTML = esc(tagline).replace(/\r?\n/g, "<br>"); t.hidden = false; }
   },
 
   event() {

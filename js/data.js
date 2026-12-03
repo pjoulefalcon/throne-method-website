@@ -3,177 +3,173 @@ const SITE = {
   "email": "hello@thronemethod.com.au",
   "phone": "+61 485 544 398",
   "location": "Brisbane, QLD",
-  "instagram": "https://www.instagram.com/",
+  "instagram": "https://www.instagram.com/thronemethodracing",
   "facebook": "https://www.facebook.com/",
   "tiktok": "https://www.tiktok.com/",
   "owner": "Throne Method Racing is wholly owned and operated by Golds Cycling.",
-  "hero_image": "https://static.wixstatic.com/media/7281d3_6fe86cbec8274d2fbee5a8d47ca46e5c~mv2.jpg",
-  "talent_image": "https://static.wixstatic.com/media/7281d3_16272d7d04c048a39f7050f76236733e~mv2.jpg",
+  "web3forms_key": "7d7e2dee-9457-435c-afbc-03a3c55dce29",
+  "hero_image": "images/hero.jpg",
+  "talent_image": "images/talent.jpg",
   "riders_year": "2028",
   "sponsors_year": "2028"
 };
 
+const HOME = {
+  "hero_title": "THRONE\nMETHOD RACING",
+  "hero_tagline": "Riding and Racing in Brisbane and Beyond. Launching Jan' 2027",
+  "hero_button_1": "The riders",
+  "hero_button_2": "Our Partners",
+  "partners_eyebrow": "Backed by our partners",
+  "follow_eyebrow": "Follow the ride",
+  "follow_heading": "Get a peek behind the scenes with regular updates on our Instagram",
+  "follow_button": "Follow on Instagram",
+  "talent_heading": "Elevating\nBrisbane Talent",
+  "talent_text": "Throne Method Racing was born out of a desire to elevate local talent, spotlight local and innovative businesses, organisations, and charities, all whilst keeping things fun and bringing everyone along for the ride.",
+  "events_heading": "Upcoming Races",
+  "contact_heading": "Contact",
+  "contact_intro": "Whether you're a potential sponsor, a local talent, or just want to know more about our plans for 2027 and beyond, we're ready to hear from you."
+};
+
 const RIDERS = [
   {
-    "name": "Perry Jolly",
-    "tag": "",
-    "bio": "Ultra-endurance MTB rider turned roadie in 2026.",
-    "photo": ""
-  },
-  {
-    "name": "Ethan Young",
-    "tag": "",
-    "bio": "Puncheur, sprinter, and the most aero man in Brisbane.",
-    "photo": ""
-  },
-  {
-    "name": "Lachlan Ryan",
-    "tag": "",
-    "bio": "Rouleur and puncheur, bringing big leadouts when it really matters.",
-    "photo": ""
-  },
-  {
     "name": "Flynn Taylor",
-    "tag": "",
     "bio": "Team leader and climbing extraordinaire.",
-    "photo": ""
-  },
-  {
-    "name": "Sam Lenarduzzi",
-    "tag": "",
-    "bio": "Former professional water polo player, current professional triathlete, and a sprinter with huge watts.",
-    "photo": ""
+    "photo": "images/riders/flynn-taylor.jpg"
   },
   {
     "name": "Ethan Close",
-    "tag": "",
     "bio": "Punchy, aero, and a big engine. Ethan can do it all.",
-    "photo": ""
+    "photo": "images/riders/ethan-close.jpg"
+  },
+  {
+    "name": "Sam Lenarduzzi",
+    "bio": "Former professional water polo player, current professional triathlete, and a sprinter with huge watts.",
+    "photo": "images/riders/sam-lenarduzzi.jpg"
+  },
+  {
+    "name": "Lachlan Ryan",
+    "bio": "Climber, endurance specialist, and a diesel engine on the hills.",
+    "photo": "images/riders/lachlan-ryan.jpg"
+  },
+  {
+    "name": "Ethan Young",
+    "bio": "Puncheur, sprinter, and the most aero man in Brisbane.",
+    "photo": "images/riders/ethan-young.jpg"
+  },
+  {
+    "name": "Perry Jolly",
+    "bio": "Ultra-endurance MTB rider turned roadie in 2026.",
+    "photo": "images/riders/perry-jolly.jpg"
   },
   {
     "name": "Vince Bell",
     "tag": "Development rider",
-    "bio": "Following success in triathlon, Vince is bringing his talent to the bike and absolutely killing it.",
-    "photo": ""
+    "bio": "2nd overall in Junior Pro-Velo 2026, Vince is going places (the top of the podium).",
+    "photo": "images/riders/vince-bell.png"
   },
   {
     "name": "Ethan Cook",
-    "tag": "",
-    "bio": "2nd overall in Junior Pro-Velo 2026, Ethan is going places (the top of the podium).",
-    "photo": ""
+    "tag": "Development rider",
+    "bio": "Following success in triathlon, Ethan is bringing his skills to the bike and killing it.",
+    "photo": "images/riders/ethan-cook.jpg"
   }
 ];
 
-const PARTNERS = {
-  "title_partners": [
+const SPONSORS = {
+  "supporting_tagline": "",
+  "list": [
     {
-      "tier": "Principal Title Partner",
       "name": "Throne Sportswear",
-      "logo": "https://static.wixstatic.com/media/7281d3_cf88df6b11764613a5808bdb2fbe2434~mv2.jpeg",
+      "tier": "title",
+      "label": "Principal Title Partner",
+      "logo": "images/sponsors/throne.jpg",
+      "url": "",
+      "show_on_home": true,
       "paragraph_1": "Throne Sportswear is the heart of our operation. Throne's premium race and training kits keep us comfortable, looking good, and cutting through the wind with minimal resistance.",
       "paragraph_2": "At just $150 for bibs and a jersey, Throne's Foundation range is a favourite for many, giving us the privilege of matching with lots of our friends in the Brisbane cycling community."
     },
     {
-      "tier": "Co-Title Partner",
       "name": "Method Endurance",
-      "logo": "https://static.wixstatic.com/media/7281d3_8ae5270f66e04b18a26c4bd575e1113e~mv2.jpg",
+      "tier": "title",
+      "label": "Co-Title Partner",
+      "logo": "images/sponsors/method.jpg",
+      "url": "",
+      "show_on_home": true,
       "paragraph_1": "Method Endurance is a first-of-its-kind coaching software, providing the perfect solution for riders too serious for a generic plan, but not ready for a $400 / month coach.",
       "paragraph_2": "Developed by coaches with a proven track record of getting riders to the World Tour, our athletes' routine would be incomplete without Coach M."
-    }
-  ],
-  "home_strip": [
+    },
     {
-      "name": "River City Cycle",
-      "logo": "https://static.wixstatic.com/media/7281d3_41026e9beade4d6b97bea933fd7cc630~mv2.jpg"
+      "name": "River City Cycles",
+      "tier": "supporting",
+      "logo": "images/sponsors/river-city-cycles.jpg",
+      "url": "",
+      "show_on_home": true
     },
     {
       "name": "Obsidian",
-      "logo": "https://static.wixstatic.com/media/7281d3_dccb2c2a94844a3681e84df582019436~mv2.jpg"
-    },
-    {
-      "name": "Method",
-      "logo": "https://static.wixstatic.com/media/7281d3_8ae5270f66e04b18a26c4bd575e1113e~mv2.jpg"
-    },
-    {
-      "name": "226ERS",
-      "logo": "https://static.wixstatic.com/media/7281d3_faab0d9c417846b8857c97129b857276~mv2.png"
-    },
-    {
-      "name": "Throne",
-      "logo": "https://static.wixstatic.com/media/7281d3_cf88df6b11764613a5808bdb2fbe2434~mv2.jpeg"
+      "tier": "supporting",
+      "logo": "images/sponsors/obsidian.jpg",
+      "url": "",
+      "show_on_home": true
     },
     {
       "name": "Pemberton",
-      "logo": "https://static.wixstatic.com/media/7281d3_be2c389a927e46c5914bda06dc8fd622~mv2.png"
+      "tier": "supporting",
+      "logo": "images/sponsors/pemberton.png",
+      "url": "",
+      "show_on_home": true
     },
     {
       "name": "Thrive Local",
-      "logo": "https://static.wixstatic.com/media/7281d3_bb1a18224209491e957b81bf4738ba15~mv2.jpg"
-    }
-  ],
-  "supporting": [
-    {
-      "name": "Obsidian",
-      "logo": "https://static.wixstatic.com/media/7281d3_dccb2c2a94844a3681e84df582019436~mv2.jpg"
+      "tier": "supporting",
+      "logo": "images/sponsors/thrive-local.jpg",
+      "url": "",
+      "show_on_home": true
     },
     {
       "name": "Supporting partner",
-      "logo": "https://static.wixstatic.com/media/7281d3_6e74aeaba5ac4700aec693e3557769b9~mv2.jpg"
-    },
-    {
-      "name": "226ERS",
-      "logo": "https://static.wixstatic.com/media/7281d3_faab0d9c417846b8857c97129b857276~mv2.png"
+      "tier": "supporting",
+      "logo": "images/sponsors/supporting-1.jpg",
+      "url": "",
+      "show_on_home": false
     },
     {
       "name": "Supporting partner",
-      "logo": "https://static.wixstatic.com/media/7281d3_9628ce02bd894f7f8e8a7a3fd83b4bf1~mv2.jpg"
-    },
-    {
-      "name": "River City Cycle",
-      "logo": "https://static.wixstatic.com/media/7281d3_41026e9beade4d6b97bea933fd7cc630~mv2.jpg"
-    },
-    {
-      "name": "Thrive Local",
-      "logo": "https://static.wixstatic.com/media/7281d3_bb1a18224209491e957b81bf4738ba15~mv2.jpg"
+      "tier": "supporting",
+      "logo": "images/sponsors/supporting-2.jpg",
+      "url": "",
+      "show_on_home": false
     }
   ]
 };
 
 const EVENTS = [
   {
-    "title": "Throne Method Grand Cycle Showcase",
-    "slug": "grand-cycle-showcase",
-    "date": "2026-12-12",
+    "title": "Aus Road Nats 2027",
+    "date": "2027-01-10",
     "start_time": "12:30 pm",
     "end_time": "2:30 pm",
-    "venue": "South Bank Cycle Arena",
-    "address": "South Bank Parklands, South Brisbane QLD 4101",
-    "image": "https://static.wixstatic.com/media/7281d3_ae94d0719bee41f28aff97d4b326d650~mv2.png",
-    "summary": "A showcase of Brisbane's local cycling talent — races, rider meet-and-greets and a chance to connect with the team.",
-    "about": "Join us at South Bank for an afternoon of racing featuring the Throne Method squad and local up-and-comers. Bring the family, meet the riders and see what the Method is all about."
+    "venue": "Kings Park, Perth",
+    "address": "Kings Park",
+    "summary": "The battle for the green and gold stripes.",
+    "slug": "https://roadnationals.org.au/"
   },
   {
-    "title": "Cycling Team Celebration Gala Night",
-    "slug": "celebration-gala-night",
-    "date": "2026-12-12",
-    "start_time": "12:30 pm",
-    "end_time": "2:30 pm",
-    "venue": "Riverfront Community Hall",
-    "address": "40 Griffith St, New Farm QLD 4005",
-    "image": "https://static.wixstatic.com/media/7281d3_be6ceaf056674beeb86180812c0b25c4~mv2.png",
-    "summary": "Celebrate the achievements of Throne Method Racing with an evening of food, drinks, and fun.",
-    "about": "Meet the cyclists, enjoy live music, and take part in our charity raffle. An evening of celebration with Throne Method Racing."
+    "title": "Oceania Cycling Championships Road Race",
+    "date": "2027-01-17",
+    "venue": "Adelaide",
+    "summary": "The battle for the Blue stripes. ",
+    "slug": "https://auscycling.org.au/events/2027-psl-sa-kick-it"
   },
   {
-    "title": "Beginner Cycling Skills Workshop",
-    "slug": "beginner-skills-workshop",
-    "date": "2026-12-12",
-    "start_time": "12:30 pm",
-    "end_time": "2:30 pm",
-    "venue": "Brisbane Cycling Conference Hall",
-    "address": "West End, Brisbane QLD",
-    "image": "https://static.wixstatic.com/media/7281d3_e856cd7c1bcd40aab9aa75f3e2c5bab4~mv2.png",
-    "summary": "A free workshop for youths and adults, led by Throne Method cyclists.",
-    "about": "Learn the fundamentals — bike handling, group riding etiquette and road safety — from the Throne Method squad. Free for all ages and abilities."
+    "title": "Official Throne Method Launch",
+    "date": "2027-01-29",
+    "start_time": "5:30am",
+    "end_time": "8am",
+    "venue": "River City Cycles",
+    "address": "483 Fairfield Rd, Yeronga QLD 4104",
+    "summary": "Join us on a group ride to celebrate our launch.",
+    "about": "Roll out at 5:30am from River City Cycles, Yeronga and join us on a chill, social river loop before stopping for coffee and meeting some of the Throne Method riders.",
+    "slug": "instagram.com/rivercity_cycles"
   }
 ];

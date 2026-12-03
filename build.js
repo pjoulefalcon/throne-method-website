@@ -18,10 +18,19 @@ const fixPaths = (v) =>
 
 const slugify = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+const sponsors = read("sponsors.json");
+
 const data = fixPaths({
   SITE: read("settings.json"),
+  HOME: read("home.json"),
   RIDERS: read("riders.json").filter((r) => r.name),
-  PARTNERS: read("partners.json"),
+  SPONSORS: {
+    supporting_tagline: sponsors.supporting_tagline || "",
+    // Keep only filled-in sponsors; anything not marked "title" counts as supporting.
+    list: (sponsors.sponsors || [])
+      .filter((s) => s.name && s.logo)
+      .map((s) => ({ ...s, tier: s.tier === "title" ? "title" : "supporting", show_on_home: s.show_on_home !== false })),
+  },
   EVENTS: read("events.json")
     .filter((e) => e.title)
     .map((e) => ({ ...e, slug: e.slug || slugify(e.title) }))
@@ -33,4 +42,4 @@ const out =
   Object.entries(data).map(([k, v]) => `const ${k} = ${JSON.stringify(v, null, 2)};`).join("\n\n") + "\n";
 
 fs.writeFileSync(path.join(__dirname, "js", "data.js"), out);
-console.log(`Built js/data.js: ${data.RIDERS.length} riders, ${data.EVENTS.length} events`);
+console.log(`Built js/data.js: ${data.RIDERS.length} riders, ${data.SPONSORS.list.length} sponsors, ${data.EVENTS.length} events`);

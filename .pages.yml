@@ -37,36 +37,50 @@ content:
       - { name: bio, label: Description, type: text }
       - { name: photo, label: Photo (portrait works best), type: image }
 
-  - name: partners
-    label: Partners
+  - name: sponsors
+    label: Partners & sponsors
     type: file
-    path: content/partners.json
+    path: content/sponsors.json
     format: json
     fields:
-      - name: title_partners
-        label: Title partners
+      - name: sponsors
+        label: Sponsors (shown in this order)
         type: object
-        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        list: { collapsible: { collapsed: true, summary: "{name} ({tier})" } }
         fields:
-          - { name: tier, label: Tier (e.g. Principal Title Partner), type: string }
-          - { name: name, label: Name, type: string }
+          - { name: name, label: Name, type: string, required: true }
+          - name: tier
+            label: Tier
+            type: select
+            default: supporting
+            options: { values: [title, supporting] }
+          - { name: label, label: "Title badge (title sponsors only, e.g. Principal Title Partner)", type: string }
           - { name: logo, label: Logo, type: image }
-          - { name: paragraph_1, label: Paragraph 1, type: text }
-          - { name: paragraph_2, label: Paragraph 2, type: text }
-      - name: home_strip
-        label: Logos on the home page
-        type: object
-        list: { collapsible: { collapsed: true, summary: "{name}" } }
-        fields:
-          - { name: name, label: Name, type: string }
-          - { name: logo, label: Logo, type: image }
-      - name: supporting
-        label: Supporting sponsors (Partners page)
-        type: object
-        list: { collapsible: { collapsed: true, summary: "{name}" } }
-        fields:
-          - { name: name, label: Name, type: string }
-          - { name: logo, label: Logo, type: image }
+          - { name: url, label: "Website link (optional)", type: string }
+          - { name: show_on_home, label: Show in the home page logo strip, type: boolean, default: true }
+          - { name: paragraph_1, label: "Paragraph 1 (title sponsors only)", type: text }
+          - { name: paragraph_2, label: "Paragraph 2 (title sponsors only)", type: text }
+      - { name: supporting_tagline, label: Tagline under the supporting sponsors, type: text }
+
+  - name: home
+    label: Homepage text
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - { name: hero_title, label: "Big title (press Enter for a new line)", type: text }
+      - { name: hero_tagline, label: Tagline under the title, type: text }
+      - { name: hero_button_1, label: First button, type: string }
+      - { name: hero_button_2, label: Second button, type: string }
+      - { name: partners_eyebrow, label: Small heading above the logos, type: string }
+      - { name: follow_eyebrow, label: Instagram section small heading, type: string }
+      - { name: follow_heading, label: Instagram section heading, type: text }
+      - { name: follow_button, label: Instagram button, type: string }
+      - { name: talent_heading, label: "\"Elevating Brisbane Talent\" heading", type: text }
+      - { name: talent_text, label: About paragraph, type: text }
+      - { name: events_heading, label: Events heading, type: string }
+      - { name: contact_heading, label: Contact heading, type: string }
+      - { name: contact_intro, label: Contact intro, type: text }
 
   - name: settings
     label: Site settings
@@ -82,7 +96,7 @@ content:
       - { name: tiktok, label: TikTok link, type: string }
       - { name: owner, label: Footer credits text, type: text }
       - { name: web3forms_key, label: Contact form access key (from Web3Forms), type: string }
-      - { name: hero_image, label: Home page main photo, type: image }
-      - { name: talent_image, label: "\"Elevating Brisbane Talent\" photo", type: image }
+      - { name: hero_image, label: "Home page main photo (or replace images/hero.jpg on GitHub)", type: image }
+      - { name: talent_image, label: "\"Elevating Brisbane Talent\" photo (or replace images/talent.jpg on GitHub)", type: image }
       - { name: riders_year, label: "Year in \"Ride for us in ___\"", type: string }
       - { name: sponsors_year, label: "Year in \"Sponsor us in ___\"", type: string }
