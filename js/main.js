@@ -11,7 +11,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const fullUrl = (u) => (!u ? "" : /^(https?:|mailto:|tel:)/i.test(u) ? u : "https://" + u);
 const sponsorLink = (s, inner) => s.url ? `<a href="${esc(fullUrl(s.url))}" target="_blank" rel="noopener">${inner}</a>` : inner;
 const sponsorsBy = (tier) => SPONSORS.list.filter((s) => s.tier === tier);
-// Instagram grid photos: replace images/instagram/1.jpg … 4.jpg. A missing file just hides its tile.
+// Instagram grid: live posts from /api/instagram (functions/api/instagram.js on Cloudflare).
+// If the feed isn't set up or is down, these backup photos show instead (a missing file just hides its tile).
 const IG_PHOTOS = ["images/instagram/1.jpg", "images/instagram/2.jpg", "images/instagram/3.jpg", "images/instagram/4.jpg"];
 
 const CROWN = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 24 L3 9 L10 15 L16 5 L22 15 L29 9 L28 24 Z"/></svg>`;
@@ -68,7 +69,7 @@ const PAGES = {
     $(".hero").style.backgroundImage = `url('${SITE.hero_image}')`;
     $("#logos").innerHTML = SPONSORS.list.filter((s) => s.show_on_home)
       .map((s) => sponsorLink(s, `<img src="${s.logo}" alt="${esc(s.name)} logo" loading="lazy">`)).join("");
-    $("#ig").innerHTML = IG_PHOTOS.map((src) => `<a href="${SITE.instagram}" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="${src}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join("");
+    instagramGrid();
     $("#ig-link").href = SITE.instagram;
     $("#talent-img").style.backgroundImage = `url('${SITE.talent_image}')`;
     const upcoming = EVENTS.filter((e) => !e.date || e.date >= today);
@@ -101,9 +102,14 @@ const PAGES = {
         <div class="logo">${sponsorLink(p, `<img src="${p.logo}" alt="${esc(p.name)} logo">`)}</div>
         ${p.label ? `<p class="eyebrow">${esc(p.label)}</p>` : ""}
         <h3>${esc(p.name)}</h3>
+        ${p.tagline ? `<p class="sponsor-tagline">${esc(p.tagline)}</p>` : ""}
         ${[p.paragraph_1, p.paragraph_2].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("")}
       </article>`).join("");
-    $("#support").innerHTML = sponsorsBy("supporting").map((p) => `<div>${sponsorLink(p, `<img src="${p.logo}" alt="${esc(p.name)} logo" loading="lazy">`)}</div>`).join("");
+    $("#support").innerHTML = sponsorsBy("supporting").map((p) => `
+      <figure class="sponsor">
+        <div class="tile">${sponsorLink(p, `<img src="${p.logo}" alt="${esc(p.name)} logo" loading="lazy">`)}</div>
+        ${p.tagline ? `<figcaption>${esc(p.tagline)}</figcaption>` : ""}
+      </figure>`).join("");
     const tagline = (SPONSORS.supporting_tagline || "").trim();
     if (tagline) { const t = $("#support-tagline"); t.innerHTML = esc(tagline).replace(/\r?\n/g, "<br>"); t.hidden = false; }
   },
@@ -150,6 +156,24 @@ const PAGES = {
       </nav>`;
   },
 };
+
+function instagramGrid() {
+  const grid = $("#ig");
+  const tile = (href, src, label, type) => `<a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(label)}"${type === "VIDEO" ? ' class="is-video"' : ""}><img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`;
+  const backup = () => { grid.innerHTML = IG_PHOTOS.map((src) => tile(SITE.instagram, src, "View on Instagram")).join(""); };
+  let done = false;
+  const show = (posts) => {
+    if (done) return; done = true;
+    grid.classList.remove("loading");
+    if (!posts || !posts.length) return backup();
+    grid.innerHTML = posts.map((p) => tile(p.url, `/api/instagram-image?u=${encodeURIComponent(p.image)}`,
+      p.caption ? `Instagram post: ${p.caption.slice(0, 90)}` : "View this post on Instagram", p.type)).join("");
+  };
+  grid.classList.add("loading");
+  setTimeout(() => show(null), 4000); // don't wait forever
+  fetch(`/api/instagram?count=${parseInt(SITE.instagram_posts, 10) || 8}`)
+    .then((r) => (r.ok ? r.json() : null)).then((d) => show(d && d.posts)).catch(() => show(null));
+}
 
 function contactForm() {
   const f = $("#contact-form");

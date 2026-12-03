@@ -11,7 +11,8 @@ const SITE = {
   "hero_image": "images/hero.jpg",
   "talent_image": "images/talent.jpg",
   "riders_year": "2028",
-  "sponsors_year": "2028"
+  "sponsors_year": "2028",
+  "instagram_posts": "8"
 };
 
 const HOME = {
@@ -83,7 +84,6 @@ const SPONSORS = {
       "tier": "title",
       "label": "Principal Title Partner",
       "logo": "images/sponsors/throne.jpg",
-      "url": "",
       "show_on_home": true,
       "paragraph_1": "Throne Sportswear is the heart of our operation. Throne's premium race and training kits keep us comfortable, looking good, and cutting through the wind with minimal resistance.",
       "paragraph_2": "At just $150 for bibs and a jersey, Throne's Foundation range is a favourite for many, giving us the privilege of matching with lots of our friends in the Brisbane cycling community."
@@ -93,7 +93,6 @@ const SPONSORS = {
       "tier": "title",
       "label": "Co-Title Partner",
       "logo": "images/sponsors/method.jpg",
-      "url": "",
       "show_on_home": true,
       "paragraph_1": "Method Endurance is a first-of-its-kind coaching software, providing the perfect solution for riders too serious for a generic plan, but not ready for a $400 / month coach.",
       "paragraph_2": "Developed by coaches with a proven track record of getting riders to the World Tour, our athletes' routine would be incomplete without Coach M."
@@ -101,44 +100,44 @@ const SPONSORS = {
     {
       "name": "River City Cycles",
       "tier": "supporting",
-      "logo": "images/sponsors/river-city-cycles.jpg",
-      "url": "",
+      "logo": "images/river-city-cycles_colour.png",
       "show_on_home": true
     },
     {
-      "name": "Obsidian",
+      "name": "Obsidian Detailing",
       "tier": "supporting",
       "logo": "images/sponsors/obsidian.jpg",
-      "url": "",
       "show_on_home": true
     },
     {
       "name": "Pemberton",
       "tier": "supporting",
       "logo": "images/sponsors/pemberton.png",
-      "url": "",
       "show_on_home": true
     },
     {
       "name": "Thrive Local",
       "tier": "supporting",
       "logo": "images/sponsors/thrive-local.jpg",
-      "url": "",
       "show_on_home": true
     },
     {
-      "name": "Supporting partner",
+      "name": "Pemberton Lane Coffee",
       "tier": "supporting",
       "logo": "images/sponsors/supporting-1.jpg",
-      "url": "",
       "show_on_home": false
     },
     {
-      "name": "Supporting partner",
+      "name": "ERE Research",
       "tier": "supporting",
       "logo": "images/sponsors/supporting-2.jpg",
-      "url": "",
       "show_on_home": false
+    },
+    {
+      "name": "226ers",
+      "tier": "supporting",
+      "logo": "images/226ers_black.png",
+      "show_on_home": true
     }
   ]
 };

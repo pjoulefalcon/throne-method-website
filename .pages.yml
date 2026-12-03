@@ -49,6 +49,7 @@ content:
         list: { collapsible: { collapsed: true, summary: "{name} ({tier})" } }
         fields:
           - { name: name, label: Name, type: string, required: true }
+          - { name: tagline, label: "Short tagline (shown under this sponsor on the Partners page)", type: string }
           - name: tier
             label: Tier
             type: select
@@ -92,6 +93,7 @@ content:
       - { name: phone, label: Phone, type: string }
       - { name: location, label: Location, type: string }
       - { name: instagram, label: Instagram link, type: string }
+      - { name: instagram_posts, label: "Number of Instagram posts on the home page (4 per row)", type: string }
       - { name: facebook, label: Facebook link, type: string }
       - { name: tiktok, label: TikTok link, type: string }
       - { name: owner, label: Footer credits text, type: text }
