@@ -66,7 +66,7 @@ const RIDERS = [
     "name": "Vince Bell",
     "tag": "Development rider",
     "bio": "2nd overall in Junior Pro-Velo 2026, Vince is going places (the top of the podium).",
-    "photo": "images/riders/vince-bell.png"
+    "photo": "images/CCED2ACA-DF55-4AD5-877B-D54E0C75646B.JPG"
   },
   {
     "name": "Ethan Cook",
@@ -99,42 +99,43 @@ const SPONSORS = {
     },
     {
       "name": "River City Cycles",
+      "tagline": "Official Servicing Partner",
       "tier": "supporting",
       "logo": "images/river-city-cycles_colour.png",
+      "url": "https://rivercitycycles.com.au/",
       "show_on_home": true
     },
     {
       "name": "Obsidian Detailing",
+      "tagline": "Official Detailing Partner",
       "tier": "supporting",
       "logo": "images/sponsors/obsidian.jpg",
       "show_on_home": true
     },
     {
-      "name": "Pemberton",
+      "name": "Pemberton Lane Coffee",
+      "tagline": "Official Coffee Supplier",
       "tier": "supporting",
       "logo": "images/sponsors/pemberton.png",
       "show_on_home": true
     },
     {
       "name": "Thrive Local",
+      "tagline": "Charity Partner",
       "tier": "supporting",
       "logo": "images/sponsors/thrive-local.jpg",
       "show_on_home": true
     },
     {
-      "name": "Pemberton Lane Coffee",
-      "tier": "supporting",
-      "logo": "images/sponsors/supporting-1.jpg",
-      "show_on_home": false
-    },
-    {
       "name": "ERE Research",
+      "tagline": "Official Wheel Supplier",
       "tier": "supporting",
       "logo": "images/sponsors/supporting-2.jpg",
       "show_on_home": false
     },
     {
       "name": "226ers",
+      "tagline": "Official Nutrition Partner",
       "tier": "supporting",
       "logo": "images/226ers_black.png",
       "show_on_home": true

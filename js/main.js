@@ -108,7 +108,7 @@ const PAGES = {
     $("#support").innerHTML = sponsorsBy("supporting").map((p) => `
       <figure class="sponsor">
         <div class="tile">${sponsorLink(p, `<img src="${p.logo}" alt="${esc(p.name)} logo" loading="lazy">`)}</div>
-        ${p.tagline ? `<figcaption>${esc(p.tagline)}</figcaption>` : ""}
+        <figcaption><strong>${esc(p.name)}</strong>${p.tagline ? `<span>${esc(p.tagline)}</span>` : ""}</figcaption>
       </figure>`).join("");
     const tagline = (SPONSORS.supporting_tagline || "").trim();
     if (tagline) { const t = $("#support-tagline"); t.innerHTML = esc(tagline).replace(/\r?\n/g, "<br>"); t.hidden = false; }

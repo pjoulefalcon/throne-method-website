@@ -48,7 +48,7 @@ content:
         type: object
         list: { collapsible: { collapsed: true, summary: "{name} ({tier})" } }
         fields:
-          - { name: name, label: Name, type: string, required: true }
+          - { name: name, label: "Name (shown in bold under the logo on the Partners page)", type: string, required: true }
           - { name: tagline, label: "Short tagline (shown under this sponsor on the Partners page)", type: string }
           - name: tier
             label: Tier
