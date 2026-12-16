@@ -13,7 +13,9 @@ const sponsorLink = (s, inner) => s.url ? `<a href="${esc(fullUrl(s.url))}" targ
 const sponsorsBy = (tier) => SPONSORS.list.filter((s) => s.tier === tier);
 // Instagram grid: live posts from /api/instagram (functions/api/instagram.js on Cloudflare).
 // If the feed isn't set up or is down, these backup photos show instead (a missing file just hides its tile).
-const IG_PHOTOS = ["images/instagram/1.jpg", "images/instagram/2.jpg", "images/instagram/3.jpg", "images/instagram/4.jpg"];
+// Backup tiles shown when the live feed isn't available (Pages CMS > Photos).
+const IG_PHOTOS = SITE.instagram_photos && SITE.instagram_photos.length ? SITE.instagram_photos
+  : ["images/instagram/1.jpg", "images/instagram/2.jpg", "images/instagram/3.jpg", "images/instagram/4.jpg"];
 
 const CROWN = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 24 L3 9 L10 15 L16 5 L22 15 L29 9 L28 24 Z"/></svg>`;
 const ICONS = {

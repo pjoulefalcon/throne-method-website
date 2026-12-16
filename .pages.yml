@@ -7,6 +7,20 @@ media:
   categories: [image]
 
 content:
+  - name: photos
+    label: Photos
+    type: file
+    path: content/photos.json
+    format: json
+    fields:
+      - { name: hero_image, label: "Home page main (title) photo", type: image }
+      - { name: talent_image, label: "\"Elevating Brisbane Talent\" photo", type: image }
+      - name: instagram_photos
+        label: "Instagram section photos (drag to reorder; 4 per row)"
+        type: image
+        list: true
+      # Rider photos are under Riders, sponsor logos under Partners & sponsors, event images under Events.
+
   - name: events
     label: Events
     type: file
@@ -35,7 +49,7 @@ content:
       - { name: name, label: Name, type: string, required: true }
       - { name: tag, label: "Badge (optional, e.g. Development rider)", type: string }
       - { name: bio, label: Description, type: text }
-      - { name: photo, label: Photo (portrait works best), type: image }
+      - { name: photo, label: "Photo (portrait works best; cut-outs with a transparent background work too)", type: image }
 
   - name: sponsors
     label: Partners & sponsors
@@ -98,7 +112,5 @@ content:
       - { name: tiktok, label: TikTok link, type: string }
       - { name: owner, label: Footer credits text, type: text }
       - { name: web3forms_key, label: Contact form access key (from Web3Forms), type: string }
-      - { name: hero_image, label: "Home page main photo (or replace images/hero.jpg on GitHub)", type: image }
-      - { name: talent_image, label: "\"Elevating Brisbane Talent\" photo (or replace images/talent.jpg on GitHub)", type: image }
       - { name: riders_year, label: "Year in \"Ride for us in ___\"", type: string }
       - { name: sponsors_year, label: "Year in \"Sponsor us in ___\"", type: string }

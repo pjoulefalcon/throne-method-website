@@ -2,7 +2,7 @@
 
 ## Editing the site
 Go to **app.pagescms.org**, sign in with GitHub, and pick this site.
-You'll see: **Events, Riders, Partners & sponsors, Homepage text, Site settings**. Edit, press **Save**,
+You'll see: **Photos, Events, Riders, Partners & sponsors, Homepage text, Site settings**. Edit, press **Save**,
 and the live site updates by itself within a minute or two.
 
 ## Where things live
@@ -11,11 +11,18 @@ and the live site updates by itself within a minute or two.
     Leave a field blank to keep the original wording from `index.html`.
   - `sponsors.json` – every sponsor, used by BOTH the home page logo strip and the Partners page.
     Each can have a short `tagline` shown under it on the Partners page.
+  - `photos.json` – home page photos and Instagram section photos
   - `riders.json`, `events.json`, `settings.json`
 - `images/` – photos and logos (fixed names, see below)
 - `index.html`, `riders.html`, `partners.html`, `event.html` – the page layouts
 - `css/style.css` – colours, fonts, spacing (the variables at the top, under "EDIT HERE")
 - `js/data.js` – made automatically from `content/` by `build.js` (don't edit by hand)
+
+## Changing photos in Pages CMS
+- **Photos**: home page main photo, "Elevating Brisbane Talent" photo, and the Instagram section photos
+  (add, remove or drag to reorder).
+- **Riders** > a rider > Photo; **Partners & sponsors** > a sponsor > Logo; **Events** > an event > Event image.
+Click the photo, upload a new one (or pick one already uploaded), then **Save**.
 
 ## Swapping a photo on GitHub
 Upload a new file with **exactly the same name** (including `.jpg` / `.png`) into the same folder:
@@ -25,7 +32,7 @@ Upload a new file with **exactly the same name** (including `.jpg` / `.png`) int
 |---|---|
 | Home page main photo | `images/hero.jpg` |
 | "Elevating Brisbane Talent" photo | `images/talent.jpg` |
-| Instagram backup tiles (shown only if the live feed is down; a missing tile is hidden) | `images/instagram/1.jpg` … `4.jpg` |
+| Instagram section photos (unless changed in Pages CMS > Photos) | `images/instagram/1.jpg`, `2.jpg` |
 | Riders | `images/riders/<first-last>.jpg` (Vince Bell is `vince-bell.png`) |
 | Sponsor logos | `images/sponsors/<name>.jpg` |
 

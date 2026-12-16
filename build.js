@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 
 const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, "content", f), "utf8"));
+const readIfThere = (f) => (fs.existsSync(path.join(__dirname, "content", f)) ? read(f) : {});
 
 // The editor saves uploads as "/images/...". Make them relative so the site
 // also works when opened straight from a folder on your computer.
@@ -20,8 +21,16 @@ const slugify = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-")
 
 const sponsors = read("sponsors.json");
 
+// Photos (Pages CMS > Photos). Blank ones fall back to the fixed files in /images.
+const photos = readIfThere("photos.json");
+const PHOTOS = {
+  hero_image: photos.hero_image || "/images/hero.jpg",
+  talent_image: photos.talent_image || "/images/talent.jpg",
+  instagram_photos: (photos.instagram_photos || []).filter(Boolean),
+};
+
 const data = fixPaths({
-  SITE: read("settings.json"),
+  SITE: { ...read("settings.json"), ...PHOTOS },
   HOME: read("home.json"),
   RIDERS: read("riders.json").filter((r) => r.name),
   SPONSORS: {

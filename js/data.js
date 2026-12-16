@@ -8,11 +8,15 @@ const SITE = {
   "tiktok": "https://www.tiktok.com/",
   "owner": "Throne Method Racing is wholly owned and operated by Golds Cycling.",
   "web3forms_key": "7d7e2dee-9457-435c-afbc-03a3c55dce29",
-  "hero_image": "images/hero.jpg",
-  "talent_image": "images/talent.jpg",
   "riders_year": "2028",
   "sponsors_year": "2028",
-  "instagram_posts": "8"
+  "instagram_posts": "8",
+  "hero_image": "images/hero.jpg",
+  "talent_image": "images/talent.jpg",
+  "instagram_photos": [
+    "images/instagram/1.jpg",
+    "images/instagram/2.jpg"
+  ]
 };
 
 const HOME = {
@@ -26,7 +30,7 @@ const HOME = {
   "follow_button": "Follow on Instagram",
   "talent_heading": "Elevating\nBrisbane Talent",
   "talent_text": "Throne Method Racing was born out of a desire to elevate local talent, spotlight local and innovative businesses, organisations, and charities, all whilst keeping things fun and bringing everyone along for the ride.",
-  "events_heading": "Upcoming Races",
+  "events_heading": "Upcoming Events",
   "contact_heading": "Contact",
   "contact_intro": "Whether you're a potential sponsor, a local talent, or just want to know more about our plans for 2027 and beyond, we're ready to hear from you."
 };
@@ -34,7 +38,7 @@ const HOME = {
 const RIDERS = [
   {
     "name": "Flynn Taylor",
-    "bio": "Team leader and climbing extraordinaire.",
+    "bio": "Climbing specialist with an affinity for Road Racing. A true KOM ",
     "photo": "images/riders/flynn-taylor.jpg"
   },
   {
@@ -163,9 +167,9 @@ const EVENTS = [
   },
   {
     "title": "Official Throne Method Launch",
-    "date": "2027-01-29",
-    "start_time": "5:30am",
-    "end_time": "8am",
+    "date": "2027-01-31",
+    "start_time": "6am",
+    "end_time": "9am",
     "venue": "River City Cycles",
     "address": "483 Fairfield Rd, Yeronga QLD 4104",
     "summary": "Join us on a group ride to celebrate our launch.",
